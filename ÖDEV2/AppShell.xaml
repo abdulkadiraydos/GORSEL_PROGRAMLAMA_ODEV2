@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ÖDEV2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:ÖDEV2.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="#1E293B"
+    Shell.TitleColor="#FFFFFF"
+    Shell.ForegroundColor="#FFFFFF">
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20" Spacing="4" BackgroundColor="#0F172A">
+            <Label Text="BSM352 - Görsel Programlama"
+                   TextColor="#38BDF8"
+                   FontSize="17"
+                   FontAttributes="Bold" />
+            <Label Text="Çok Sayfalı Mobil Uygulama"
+                   TextColor="#CBD5E1"
+                   FontSize="13" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Ana Sayfa" Route="AnaSayfa">
+        <ShellContent ContentTemplate="{DataTemplate pages:AnaSayfa}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kredi Hesaplama" Route="KrediHesaplama">
+        <ShellContent ContentTemplate="{DataTemplate pages:KrediHesaplamaPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="VKİ Hesaplama" Route="VkiHesaplama">
+        <ShellContent ContentTemplate="{DataTemplate pages:VkiHesaplamaPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Renk Seçici" Route="RenkSecici">
+        <ShellContent ContentTemplate="{DataTemplate pages:RenkSeciciPage}" />
+    </FlyoutItem>
+
+</Shell>

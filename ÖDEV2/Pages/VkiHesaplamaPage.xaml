@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ÖDEV2.Pages.VkiHesaplamaPage"
+             Title="VKİ Hesaplama"
+             BackgroundColor="#F8FAFC">
+    <!-- BURDA VKİ HESAPLAMA SAYFASINI OLUŞTURUYORUZ -->
+    <VerticalStackLayout Padding="20" Spacing="18" VerticalOptions="Center">
+
+        <Border Padding="16"
+                StrokeShape="RoundRectangle 12"
+                Stroke="#CBD5E1"
+                BackgroundColor="#FFFFFF">
+            <VerticalStackLayout Spacing="12">
+
+                <!-- BURDA LABEL VE SLİDER İLE KİLO  ÖLÇÜLERİNİ ALIYORUZ -->
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="Kilo (kg):" FontAttributes="Bold" TextColor="#1E293B" />
+                    <Label x:Name="SecilenKiloLabel"
+                           Text="70.0"
+                           FontAttributes="Bold"
+                           TextColor="#0D9488" />
+                </HorizontalStackLayout>
+
+                <Slider x:Name="KiloDegerSlider"
+                        Minimum="30"
+                        Maximum="250"
+                        Value="70"
+                        MinimumTrackColor="#0D9488"
+                        ThumbColor="#0D9488"
+                        ValueChanged="OnOlcuDegisti" />
+
+                <!--  BURDA LABEL VE SLİDER İLE BOY ÖLÇÜLERİNİ ALIYORUZ --> 
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="Boy (cm):" FontAttributes="Bold" TextColor="#1E293B" />
+                    <Label x:Name="SecilenBoyLabel"
+                           Text="170.0"
+                           FontAttributes="Bold"
+                           TextColor="#0D9488" />
+                </HorizontalStackLayout>
+
+                <Slider x:Name="BoyDegerSlider"
+                        Minimum="100"
+                        Maximum="230"
+                        Value="170"
+                        MinimumTrackColor="#0D9488"
+                        ThumbColor="#0D9488"
+                        ValueChanged="OnOlcuDegisti" />
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!--   BURDA VKİ HESAPLAMA BUTONUNA TIKLANDIĞINDA ÇALIŞACAK OLAN METODU OLUŞTURUYORUZ -->
+        <Border Padding="20"
+                StrokeShape="RoundRectangle 12"
+                Stroke="#0D9488"
+                BackgroundColor="#F0FDFA">
+            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                <Label x:Name="VkiSonucDegerLabel"
+                       Text="VKİ: 24.22"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#0F172A"
+                       HorizontalOptions="Center" />
+                <Label x:Name="VkiKategoriLabel"
+                       Text="Normal Kilolu"
+                       FontSize="17"
+                       TextColor="#0F766E"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

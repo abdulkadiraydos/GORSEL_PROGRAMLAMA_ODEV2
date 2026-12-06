@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ÖDEV2.Pages.AnaSayfa"
+             Title="Ana Sayfa"
+             BackgroundColor="#F8FAFC">
+
+    <!--   BURDA VERTICALSTACKLAYOUT İLE SAYFANIN DÜZENİNİ AYARLIYORUZ -->
+    
+    <VerticalStackLayout Padding="24"
+                         Spacing="18"
+                         VerticalOptions="Center"
+                         HorizontalOptions="Center">
+
+        <!--   BURDA BORDERLA CERCEVENİN KALINLIGINI AYARLIYORUZ İMAGE İLE DE PROFİL FOTOGRAFIMI  EKLİYORUZ -->
+        
+        <Border StrokeShape="RoundRectangle 95"
+                StrokeThickness="4"
+                Stroke="#0284C7"
+                HeightRequest="190"
+                WidthRequest="190"
+                HorizontalOptions="Center">
+            <Image x:Name="OgrenciProfilImage"
+                   Source="profil.png"
+                   Aspect="AspectFill" />
+        </Border>
+
+        <!--     BURDA LABEL İLE AD SOYAD VE BÖLÜMÜNÜ EKLİYORUZ   -->
+        <Label x:Name="OgrenciAdSoyadLabel"
+               Text="Abdulkadir AYDOS"
+               FontSize="25"
+               FontAttributes="Bold"
+               TextColor="#0F172A"
+               HorizontalOptions="Center" />
+
+        
+        <Label x:Name="OgrenciBolumLabel"
+               Text="Bartın Üniversitesi&#10;Bilgisayar Mühendisliği Bölümü"
+               FontSize="15"
+               TextColor="#475569"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>

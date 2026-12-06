@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ÖDEV2.Pages.KrediHesaplamaPage"
+             Title="Kredi Hesaplama"
+             BackgroundColor="#F8FAFC">
+    <!--  BURDA SCROLLVIEW İLE SAYFANIN KAYDIRILABİLİR OLMASINI SAĞLIYORUZ -->
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="#CBD5E1"
+                    BackgroundColor="#FFFFFF">
+                <VerticalStackLayout Spacing="12">
+                    
+                    <!--    BURDA PICKER İLE KREDİ TÜRÜNÜ SEÇTİRİYORUZ -->
+                    
+                    <Label Text="Kredi Türü" FontAttributes="Bold" TextColor="#1E293B" />
+                    <Picker x:Name="KrediTuruSecici" Title="Kredi türü seçiniz">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>İhtiyaç Kredisi</x:String>
+                                <x:String>Konut Kredisi</x:String>
+                                <x:String>Taşıt Kredisi</x:String>
+                                <x:String>Ticari Kredisi</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    
+                    <!--     BURDA LABEL İLE KREDİ TUTARI, FAİZ ORANI VE VADE SÜRESİNİ EKLİYORUZ  -->
+                    <Label Text="Kredi Tutarı (TL)" FontAttributes="Bold" TextColor="#1E293B" />
+                    <Entry x:Name="KrediTutariEntry"
+                           Placeholder="Örn: 50000"
+                           Keyboard="Numeric" />
+
+                    <Label Text="Yıllık Faiz Oranı (%)" FontAttributes="Bold" TextColor="#1E293B" />
+                    <Entry x:Name="FaizOraniEntry"
+                           Placeholder="Örn: 24"
+                           Keyboard="Numeric" />
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Vade Süresi (Ay):" FontAttributes="Bold" TextColor="#1E293B" />
+                        <Label x:Name="SecilenVadeLabel"
+                               Text="12"
+                               FontAttributes="Bold"
+                               TextColor="#0284C7" />
+                    </HorizontalStackLayout>
+
+                    <Slider x:Name="VadeAySlider"
+                            Minimum="1"
+                            Maximum="120"
+                            Value="12"
+                            MinimumTrackColor="#0284C7"
+                            ThumbColor="#0284C7"
+                            ValueChanged="OnVadeAyDegisti" />
+
+                    <Button x:Name="KrediHesaplaButton"
+                            Text="Krediyi Hesapla"
+                            BackgroundColor="#0284C7"
+                            TextColor="#FFFFFF"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            Clicked="OnKrediHesaplaClicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!--   BURDA LABELLA KREDİ SONUÇLARINI GÖSTERİYORUZ -->
+            
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="#0284C7"
+                    BackgroundColor="#F0F9FF">
+                <Label x:Name="KrediSonucLabel"
+                       Text="Aylık Taksit: -&#10;Toplam Ödeme: -&#10;Toplam Faiz: -"
+                       FontSize="16"
+                       TextColor="#0F172A"
+                       LineBreakMode="WordWrap" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

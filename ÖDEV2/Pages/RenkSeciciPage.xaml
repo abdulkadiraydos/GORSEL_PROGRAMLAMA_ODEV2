@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ÖDEV2.Pages.RenkSeciciPage"
+             Title="Renk Seçici">
+    <!--BURDA RENK SEÇİCİ SAYFASINI OLUŞTURUYORUZ -->
+    
+    <VerticalStackLayout Padding="20" Spacing="16" VerticalOptions="Center">
+
+        <Border Padding="20"
+                StrokeShape="RoundRectangle 16"
+                Stroke="#CBD5E1"
+                BackgroundColor="#FFFFFF">
+            <VerticalStackLayout Spacing="12">
+
+                <!--BURDA LABEL VE SLİDER İLE KIRMIZI, YEŞİL VE MAVİ RENKLERİNİ EKLİYORUZ -->
+                
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="Kırmızı (Red):" FontAttributes="Bold" TextColor="#DC2626" />
+                    <Label x:Name="KirmiziDegerLabel" Text="128" FontAttributes="Bold" TextColor="#1E293B" />
+                </HorizontalStackLayout>
+                <Slider x:Name="KirmiziSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="128"
+                        MinimumTrackColor="#DC2626"
+                        ThumbColor="#DC2626"
+                        ValueChanged="OnRenkSliderDegisti" />
+
+               
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="Yeşil (Green):" FontAttributes="Bold" TextColor="#16A34A" />
+                    <Label x:Name="YesilDegerLabel" Text="128" FontAttributes="Bold" TextColor="#1E293B" />
+                </HorizontalStackLayout>
+                <Slider x:Name="YesilSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="128"
+                        MinimumTrackColor="#16A34A"
+                        ThumbColor="#16A34A"
+                        ValueChanged="OnRenkSliderDegisti" />
+
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="Mavi (Blue):" FontAttributes="Bold" TextColor="#2563EB" />
+                    <Label x:Name="MaviDegerLabel" Text="128" FontAttributes="Bold" TextColor="#1E293B" />
+                </HorizontalStackLayout>
+                <Slider x:Name="MaviSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="128"
+                        MinimumTrackColor="#2563EB"
+                        ThumbColor="#2563EB"
+                        ValueChanged="OnRenkSliderDegisti" />
+
+                <Label x:Name="HexRenkKoduLabel"
+                       Text="#808080"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#0F172A"
+                       HorizontalOptions="Center"
+                       Margin="0,8,0,4" />
+
+                
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0"
+                            Text="Kopyala"
+                            BackgroundColor="#1E293B"
+                            TextColor="#FFFFFF"
+                            CornerRadius="10"
+                            Clicked="OnKopyalaButonClicked" />
+                    <Button Grid.Column="1"
+                            Text="Rastgele Renk"
+                            BackgroundColor="#0284C7"
+                            TextColor="#FFFFFF"
+                            CornerRadius="10"
+                            Clicked="OnRastgeleRenkButonClicked" />
+                </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>
